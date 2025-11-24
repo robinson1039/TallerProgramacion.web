@@ -1,0 +1,14 @@
+﻿@model TallerProgramacion.web.Data.Entities.RecipeModel
+
+<h2>@Model.Titulo</h2>
+
+<p><b>Categoría:</b> @Model.Categoria</p>
+<p><b>Tiempo de preparación:</b> @Model.TiempoPreparacion min</p>
+
+<h4>Ingredientes</h4>
+<p>@Model.Ingredientes</p>
+
+<h4>Pasos</h4>
+<p>@Model.Pasos</p>
+
+<a asp-action="Index" class="btn btn-secondary">Volver</a>

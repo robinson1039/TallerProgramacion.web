@@ -1,0 +1,28 @@
+﻿@model List<TallerProgramacion.web.Data.Entities.SurveyModel>
+
+<h2>Encuestas</h2>
+
+<a asp-action="Create" class="btn btn-success mb-3">Crear Encuesta</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Título</th>
+            <th>Descripción</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.Titulo</td>
+                <td>@s.Descripcion</td>
+                <td>
+                    <a asp-action="Answer" asp-route-id="@s.Id" class="btn btn-primary btn-sm">Responder</a>
+                    <a asp-action="Results" asp-route-id="@s.Id" class="btn btn-info btn-sm">Resultados</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

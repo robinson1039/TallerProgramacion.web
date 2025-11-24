@@ -1,0 +1,103 @@
+﻿@model TallerProgramacion.web.Data.Entities.MemoryGameModel
+
+@{
+    ViewData["Title"] = "Juego de Memoria";
+}
+
+<style>
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(4, 100px);
+        gap: 15px;
+        justify-content: center;
+    }
+
+    .card {
+        width: 100px;
+        height: 100px;
+        background: #1f2937;
+        color: white;
+        font-size: 2.5rem;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        user-select: none;
+        transition: transform 0.3s;
+    }
+
+    .card.flipped {
+        background: #fff;
+        color: black;
+    }
+</style>
+
+<h2 class="text-center">Juego de Memoria</h2>
+
+<div class="text-center mb-4">
+    <a asp-action="Index" asp-route-level="1" class="btn btn-primary">Fácil</a>
+    <a asp-action="Index" asp-route-level="2" class="btn btn-warning">Medio</a>
+    <a asp-action="Index" asp-route-level="3" class="btn btn-danger">Difícil</a>
+</div>
+
+<div class="text-center mb-4">
+    <h4>Movimientos: <span id="moves">0</span></h4>
+</div>
+
+<div class="grid" id="grid">
+    @foreach (var card in Model.Cards)
+    {
+        <div class="card" data-id="@card.Id" data-icon="@card.Icono"></div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        let firstCard = null;
+        let secondCard = null;
+        let moves = 0;
+        let lock = false;
+
+        const cards = document.querySelectorAll(".card");
+
+        cards.forEach(c => c.addEventListener("click", flipCard));
+
+        function flipCard() {
+            if (lock || this.classList.contains("flipped")) return;
+
+            this.classList.add("flipped");
+            this.textContent = this.dataset.icon;
+
+            if (!firstCard) {
+                firstCard = this;
+            } else {
+                secondCard = this;
+                moves++;
+                document.getElementById("moves").textContent = moves;
+
+                checkMatch();
+            }
+        }
+
+        function checkMatch() {
+            if (firstCard.dataset.icon === secondCard.dataset.icon) {
+                resetSelection();
+            } else {
+                lock = true;
+                setTimeout(() => {
+                    firstCard.textContent = "";
+                    secondCard.textContent = "";
+                    firstCard.classList.remove("flipped");
+                    secondCard.classList.remove("flipped");
+                    resetSelection();
+                }, 800);
+            }
+        }
+
+        function resetSelection() {
+            [firstCard, secondCard] = [null, null];
+            lock = false;
+        }
+    </script>
+}

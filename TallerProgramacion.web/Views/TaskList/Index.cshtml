@@ -1,0 +1,52 @@
+﻿@model List<TallerProgramacion.web.DTOs.TaskDTO>
+
+@{
+    ViewData["Title"] = "Lista de tareas";
+}
+
+<h2 class="mb-3">Lista de tareas</h2>
+
+<div class="mb-3">
+    <a class="btn btn-success" asp-action="Create" asp-controller="TaskList">
+        <i class="bi bi-plus-circle"></i> Agregar Nueva Tarea
+    </a>
+</div>
+
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.ErrorMessage
+    </div>
+}
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Descripción</th>
+            <th>Completada</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Descripcion</td>
+                <td>
+                    <input type="checkbox" disabled @(item.Status ? "checked" : "") />
+                </td>
+                <td>
+                    <a class="btn btn-primary btn-sm"
+                       href="@Url.Action("Edit", "TaskList", new { id = item.Id })">
+                        Editar
+                    </a>
+
+                    <a class="btn btn-danger btn-sm"
+                       href="@Url.Action("Delete", "TaskList", new { id = item.Id })">
+                        Eliminar
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,80 @@
+﻿@model TallerProgramacion.web.Data.Entities.CronometroModel
+
+@{
+    ViewData["Title"] = "Cronómetro Online";
+}
+
+<div class="container text-center mt-5">
+
+    <h1 id="display" class="display-3 fw-bold">00:00:00.00</h1>
+
+    <div class="mt-4">
+        <button id="startBtn" class="btn btn-primary">Iniciar</button>
+        <button id="pauseBtn" class="btn btn-warning">Pausar</button>
+        <button id="resetBtn" class="btn btn-danger">Reiniciar</button>
+        <button id="lapBtn" class="btn btn-success">Lap</button>
+    </div>
+
+    <h3 class="mt-4">Vueltas:</h3>
+    <ul id="lapsList" class="list-group w-25 mx-auto"></ul>
+</div>
+
+@section Scripts {
+    <script>
+        let time = 0;
+        let interval = null;
+        let isRunning = false;
+
+        const display = document.getElementById("display");
+        const lapsList = document.getElementById("lapsList");
+
+        document.getElementById("startBtn").onclick = () => start();
+        document.getElementById("pauseBtn").onclick = () => pause();
+        document.getElementById("resetBtn").onclick = () => reset();
+        document.getElementById("lapBtn").onclick = () => lap();
+
+        function start() {
+            if (isRunning) return;
+
+            isRunning = true;
+            interval = setInterval(() => {
+                time += 10;
+                updateDisplay();
+            }, 10);
+        }
+
+        function pause() {
+            isRunning = false;
+            clearInterval(interval);
+        }
+
+        function reset() {
+            pause();
+            time = 0;
+            updateDisplay();
+            lapsList.innerHTML = "";
+        }
+
+        function lap() {
+            if (time === 0) return;
+
+            const li = document.createElement("li");
+            li.className = "list-group-item";
+            li.textContent = formatTime(time);
+            lapsList.appendChild(li);
+        }
+
+        function updateDisplay() {
+            display.textContent = formatTime(time);
+        }
+
+        function formatTime(ms) {
+            const hours = String(Math.floor(ms / 3600000)).padStart(2, "0");
+            const minutes = String(Math.floor((ms % 3600000) / 60000)).padStart(2, "0");
+            const seconds = String(Math.floor((ms % 60000) / 1000)).padStart(2, "0");
+            const milliseconds = String(Math.floor((ms % 1000) / 10)).padStart(2, "0");
+
+            return `${hours}:${minutes}:${seconds}.${milliseconds}`;
+        }
+    </script>
+}

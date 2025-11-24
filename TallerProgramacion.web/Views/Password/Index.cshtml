@@ -1,0 +1,86 @@
+﻿@model TallerProgramacion.web.Data.Entities.PasswordModel
+
+@{
+    ViewData["Title"] = "Generador de Contraseñas Seguras";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div class="card p-3 mb-3">
+    <form asp-action="Index" method="post" class="row g-3">
+        <div class="col-md-2">
+            <label class="form-label">Longitud</label>
+            <input asp-for="Length" class="form-control" type="number" min="4" max="128" />
+        </div>
+
+        <div class="col-md-10 d-flex align-items-end">
+            <div class="form-check me-3">
+                <input asp-for="IncludeUpper" class="form-check-input" type="checkbox" />
+                <label class="form-check-label">Mayúsculas (A-Z)</label>
+            </div>
+            <div class="form-check me-3">
+                <input asp-for="IncludeLower" class="form-check-input" type="checkbox" />
+                <label class="form-check-label">Minúsculas (a-z)</label>
+            </div>
+            <div class="form-check me-3">
+                <input asp-for="IncludeDigits" class="form-check-input" type="checkbox" />
+                <label class="form-check-label">Números (0-9)</label>
+            </div>
+            <div class="form-check">
+                <input asp-for="IncludeSymbols" class="form-check-input" type="checkbox" />
+                <label class="form-check-label">Símbolos</label>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Generar</button>
+            <button type="button" id="btnCopy" class="btn btn-outline-secondary ms-2" disabled>Copiar</button>
+        </div>
+    </form>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.Generated))
+{
+    <div class="card p-3">
+        <h5>Contraseña generada</h5>
+        <div class="input-group">
+            <input id="generatedPassword" class="form-control" value="@Model.Generated" readonly />
+            <button id="toggleVisibility" class="btn btn-outline-secondary" title="Mostrar / ocultar">👁</button>
+        </div>
+        <small class="text-muted">Longitud: @Model.Generated.Length caracteres</small>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        (function(){
+            const btnCopy = document.getElementById('btnCopy');
+            const gen = document.getElementById('generatedPassword');
+            const toggle = document.getElementById('toggleVisibility');
+
+            // habilitar copiar si hay contraseña visible en DOM
+            if (gen) {
+                btnCopy.disabled = false;
+            }
+
+            btnCopy?.addEventListener('click', async () => {
+                if (!gen) return;
+                try {
+                    await navigator.clipboard.writeText(gen.value);
+                    alert('Copiado al portapapeles');
+                } catch {
+                    alert('No se pudo copiar');
+                }
+            });
+
+            toggle?.addEventListener('click', () => {
+                if (!gen) return;
+                if (gen.type === 'password') {
+                    gen.type = 'text';
+                } else {
+                    gen.type = 'password';
+                }
+            });
+        })();
+    </script>
+}

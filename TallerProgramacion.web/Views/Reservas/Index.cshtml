@@ -1,0 +1,25 @@
+﻿@model List<TallerProgramacion.web.Data.Entities.ReservaModel>
+
+<h2>Reservas</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">+ Nueva Reserva</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Cliente</th>
+            <th>Fecha</th>
+            <th>Servicio</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.NombreCliente</td>
+                <td>@r.Fecha.ToString("g")</td>
+                <td>@r.Servicio</td>
+            </tr>
+        }
+    </tbody>
+</table>

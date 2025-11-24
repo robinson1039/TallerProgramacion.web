@@ -1,0 +1,22 @@
+﻿@model TallerProgramacion.web.Data.Entities.SurveyModel
+
+<h2>Agregar Preguntas a: @Model.Titulo</h2>
+
+<form method="post" asp-action="AddQuestion">
+    <input type="hidden" name="id" value="@Model.Id" />
+
+    <div class="mb-3">
+        <label>Nueva pregunta</label>
+        <input name="texto" class="form-control" />
+    </div>
+
+    <button class="btn btn-success">Agregar Pregunta</button>
+</form>
+
+<h3 class="mt-4">Preguntas existentes</h3>
+<ul class="list-group">
+    @foreach (var p in Model.Preguntas)
+    {
+        <li class="list-group-item">@p.Texto</li>
+    }
+</ul>

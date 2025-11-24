@@ -1,0 +1,32 @@
+﻿@model List<TallerProgramacion.web.Data.Entities.EventModel>
+
+<h2>Calendario de Eventos</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">Agregar Evento</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Título</th>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>Recordatorio</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Titulo</td>
+                <td>@item.Fecha.ToShortDateString()</td>
+                <td>@item.Hora</td>
+                <td>@(item.Recordatorio ? "Sí" : "No")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Editar</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

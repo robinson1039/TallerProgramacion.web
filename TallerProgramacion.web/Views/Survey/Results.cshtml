@@ -1,0 +1,18 @@
+﻿@{
+    var survey = ViewBag.Survey as TallerProgramacion.web.Data.Entities.SurveyModel;
+}
+
+<h2>Resultados de: @survey.Titulo</h2>
+
+@foreach (var q in survey.Preguntas)
+{
+    <h4>@q.Texto</h4>
+    <ul class="list-group mb-3">
+        @foreach (var r in Model[q.Id])
+        {
+            <li class="list-group-item">@r</li>
+        }
+    </ul>
+}
+
+<a asp-action="Index" class="btn btn-secondary">Volver</a>

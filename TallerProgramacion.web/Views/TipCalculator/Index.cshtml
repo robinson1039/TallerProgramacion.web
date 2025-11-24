@@ -1,0 +1,51 @@
+﻿@model TallerProgramacion.web.Data.Entities.TipModel
+
+@{
+    ViewData["Title"] = "Calculadora de Propinas";
+}
+
+<h2 class="mb-3">Calculadora de Propinas</h2>
+
+<form asp-action="Index" method="post" class="card p-4 shadow-sm">
+
+    <div class="mb-3">
+        <label asp-for="TotalCuenta" class="form-label">Total de la Cuenta</label>
+        <input asp-for="TotalCuenta" class="form-control" id="totalInput" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PorcentajePropina" class="form-label">Porcentaje de Propina (%)</label>
+        <input asp-for="PorcentajePropina" class="form-control" id="tipInput" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Calcular</button>
+</form>
+
+@if (Model.Propina > 0)
+{
+    <div class="alert alert-success mt-4">
+        <h5>Resultados</h5>
+        <p><strong>Propina:</strong> @Model.Propina.ToString("C")</p>
+        <p><strong>Total con propina:</strong> @Model.TotalConPropina.ToString("C")</p>
+    </div>
+}
+
+<script>
+    document.getElementById("totalInput").addEventListener("input", calcular);
+    document.getElementById("tipInput").addEventListener("input", calcular);
+
+    function calcular() {
+        let total = parseFloat(document.getElementById("totalInput").value);
+        let tipPercent = parseFloat(document.getElementById("tipInput").value);
+
+        if (isNaN(total) || isNaN(tipPercent) || total < 0 || tipPercent < 0) {
+            return;
+        }
+
+        let propina = (total * tipPercent / 100).toFixed(2);
+        let totalConPropina = (total + parseFloat(propina)).toFixed(2);
+
+        console.log("Propina: $" + propina);
+        console.log("Total con propina: $" + totalConPropina);
+    }
+</script>

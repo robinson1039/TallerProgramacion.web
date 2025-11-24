@@ -1,0 +1,28 @@
+﻿@model List<TallerProgramacion.web.Data.Entities.GastoModel>
+
+<h2>Gastos Registrados</h2>
+
+<a class="btn btn-primary mb-3" asp-action="Create">+ Nuevo Gasto</a>
+<a class="btn btn-secondary mb-3" asp-action="Resumen">Ver Resumen Mensual</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Fecha</th>
+            <th>Categoría</th>
+            <th>Descripción</th>
+            <th>Monto</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var gasto in Model)
+        {
+            <tr>
+                <td>@gasto.Fecha.ToShortDateString()</td>
+                <td>@gasto.Categoria</td>
+                <td>@gasto.Descripcion</td>
+                <td>@gasto.Monto.ToString("C")</td>
+            </tr>
+        }
+    </tbody>
+</table>

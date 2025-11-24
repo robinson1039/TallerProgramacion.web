@@ -1,0 +1,37 @@
+﻿@model TallerProgramacion.web.Data.Entities.ResumenMensualModel
+
+<h2>Resumen Mensual</h2>
+
+<form method="get" class="row g-3 mb-3">
+    <div class="col-md-2">
+        <label>Mes</label>
+        <input type="number" name="mes" class="form-control" min="1" max="12" value="@Model.Mes" />
+    </div>
+    <div class="col-md-2">
+        <label>Año</label>
+        <input type="number" name="año" class="form-control" value="@Model.Año" />
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+        <button class="btn btn-primary">Consultar</button>
+    </div>
+</form>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Categoría</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.TotalesPorCategoria)
+        {
+            <tr>
+                <td>@item.Key</td>
+                <td>@item.Value.ToString("C")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h4>Total mensual: @Model.TotalGeneral.ToString("C")</h4>

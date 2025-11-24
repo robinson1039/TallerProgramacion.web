@@ -1,0 +1,15 @@
+﻿@model TallerProgramacion.web.Data.Entities.SurveyModel
+
+<h2>Responder Encuesta: @Model.Titulo</h2>
+
+<form method="post">
+    @foreach (var q in Model.Preguntas)
+    {
+        <div class="mb-3">
+            <label>@q.Texto</label>
+            <input name="respuestas[@q.Id]" class="form-control" />
+        </div>
+    }
+
+    <button class="btn btn-primary">Enviar Respuestas</button>
+</form>

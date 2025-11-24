@@ -1,0 +1,17 @@
+﻿@model TallerProgramacion.web.Data.Entities.SurveyModel
+
+<h2>Crear Encuesta</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label>Título</label>
+        <input asp-for="Titulo" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Descripción</label>
+        <textarea asp-for="Descripcion" class="form-control"></textarea>
+    </div>
+
+    <button class="btn btn-primary">Guardar</button>
+</form>
